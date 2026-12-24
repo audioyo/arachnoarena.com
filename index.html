@@ -387,6 +387,8 @@ body.dark .hero-capsule {
   transition: transform .22s, box-shadow .22s; box-shadow: var(--sh);
 }
 .s-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,.18); }
+.s-card-img { background: transparent; border: 0; box-shadow: none; }
+.s-card-img:hover { transform: translateY(-5px) scale(1.04); z-index: 2; }
 
 /* card art area */
 .card-art {
@@ -621,10 +623,10 @@ body.dark .foot-logo { mix-blend-mode: normal; filter: invert(1) brightness(1.1)
       <div class="hero-img-wrap reveal" style="transition-delay:.12s;">
         <img src="capsule.webp" alt="Arachno Arena" class="hero-capsule">
         <div class="game-cards-fan">
-          <img class="game-card-item" src="assets/cards/bold-jumping-spider.webp" alt="Bold Jumping Spider">
-          <img class="game-card-item" src="assets/cards/western-black-widow.webp" alt="Western Black Widow">
-          <img class="game-card-item" src="assets/cards/purple-gold-spider.webp" alt="Purple-Gold Jumping Spider">
-          <img class="game-card-item" src="assets/cards/brown-recluse.webp" alt="Brown Recluse">
+          <img class="game-card-item" src="assets/card-img/bold-jumping-spider.webp" alt="Bold Jumping Spider card">
+          <img class="game-card-item" src="assets/card-img/western-black-widow.webp" alt="Western Black Widow card">
+          <img class="game-card-item" src="assets/card-img/golden-silk-orbweaver.webp" alt="Golden Silk Orbweaver card">
+          <img class="game-card-item" src="assets/card-img/brown-recluse.webp" alt="Brown Recluse card">
         </div>
       </div>
     </div>
@@ -764,7 +766,7 @@ body.dark .foot-logo { mix-blend-mode: normal; filter: invert(1) brightness(1.1)
       <span class="sec-label">From the Field</span>
       <h2 class="sec-title">The Spider Roster</h2>
     </div>
-    <p class="roster-sub reveal" style="transition-delay:.05s;">31 biologically-accurate species in the core set, 18 shown at random on each visit. Each with unique venom, abilities, and terrain synergies. Hover any card to reveal its stats and abilities.</p>
+    <p class="roster-sub reveal" style="transition-delay:.05s;">31 biologically-accurate species in the core set, 18 shown at random on each visit. Each with unique venom, abilities, and terrain synergies. Every card shown is current art from the game.</p>
     <div class="rarity-tabs reveal" id="rarity-tabs" style="transition-delay:.1s;">
       <button class="r-tab active" data-filter="all">All 18</button>
       <button class="r-tab" data-filter="legendary" style="color:#fff;background:var(--legendary);border-color:var(--legendary);">Legendary</button>
@@ -836,37 +838,37 @@ body.dark .foot-logo { mix-blend-mode: normal; filter: invert(1) brightness(1.1)
 /* ===== SPIDER DATA ===== */
 const SPIDERS = [
   { name:"Purple-Gold Jumping Spider", latin:"Irura bidenticulata",    rarity:"legendary", hidden:true, hp:9, ac:14, atk:4, agi:3, dsp:2, vnm:0, terrain:["Woodland","Domestic"], kw:["FirstStrike"],         ability:"Pounce (CD5): Move up to 2 spaces + attack. On kill: gain +1 ATK permanently.", venom:"Standard" },
-  { name:"Texas Brown Tarantula",      latin:"Aphonopelma hentzi",      rarity:"rare",      hp:8, ac:13, atk:3, agi:1, dsp:4, vnm:0, terrain:["Woodland"],           kw:[],                      ability:"Urticating Hairs (Reactive): When attacked, inflict Hairs Mark (−2 ATK) on attacker for 2 turns.", venom:"Standard" },
-  { name:"Carolina Wolf Spider",       latin:"Hogna carolinensis",       rarity:"rare",      hp:8, ac:13, atk:4, agi:2, dsp:3, vnm:0, terrain:["Woodland"],           kw:["Vigilant","Relentless"], ability:"Pursuit (CD3): Move 2 spaces toward enemy. If adjacent: free attack.", venom:"Standard", img:"assets/art/carolina-wolf.webp" },
-  { name:"Western Black Widow",        latin:"Latrodectus hesperus",     rarity:"rare",      hp:5, ac:9,  atk:2, agi:2, dsp:2, vnm:0, terrain:["Domestic"],           kw:[],                      ability:"Venomous Bite (CD3): 2 damage + 1/turn DoT for 3 turns. Total: 5 damage.", venom:"Neurotoxic", img:"assets/art/western-black-widow.webp" },
-  { name:"Brown Recluse",              latin:"Loxosceles reclusa",       rarity:"rare",      hp:4, ac:8,  atk:3, agi:2, dsp:2, vnm:0, terrain:["Domestic"],           kw:[],                      ability:"Necrotic Strike (CD3): 4 True Damage — ignores AC. Persists after death.", venom:"Necrotic", img:"assets/cards/brown-recluse.webp" },
-  { name:"California Trapdoor Spider", latin:"Bothriocyrtum californicum",rarity:"uncommon",  hp:6, ac:11, atk:3, agi:1, dsp:4, vnm:0, terrain:["Woodland"],           kw:["Architect"],           ability:"Ambush Strike: When Hidden + adjacent enemy, deal 2× ATK (6 total).", venom:"Standard", img:"assets/art/california-trapdoor.webp" },
-  { name:"Marbled Orb Weaver",         latin:"Araneus marmoreus",        rarity:"uncommon",  hp:5, ac:10, atk:3, agi:1, dsp:4, vnm:0, terrain:["Woodland"],           kw:["Architect","Camouflage"], ability:"Camouflage Trap (CD2, Reactive): +4 AC when targeted — Defense Zone only.", venom:"Standard" },
-  { name:"American Green Crab Spider", latin:"Misumessus oblongus",      rarity:"uncommon",  hp:5, ac:9,  atk:3, agi:1, dsp:3, vnm:0, terrain:["Woodland"],           kw:["Camouflage"],          ability:"Surprise Attack: When Hidden, next attack deals +2 ATK damage (5 total).", venom:"Standard", img:"assets/art/green-crab.webp" },
-  { name:"Dark Fishing Spider",        latin:"Dolomedes tenebrosus",     rarity:"uncommon",  hp:5, ac:10, atk:3, agi:2, dsp:3, vnm:0, terrain:["Water"],              kw:["Aquatic"],             ability:"Dive (CD3): Gain Hidden status until next attack or incoming damage.", venom:"Standard", img:"assets/art/dark-fishing.webp" },
-  { name:"Pennsylvania Grass Spider",  latin:"Agelenopsis pennsylvanica", rarity:"common",    hp:4, ac:9,  atk:2, agi:2, dsp:3, vnm:0, terrain:["Woodland"],           kw:["Architect"],           ability:"Funnel Web: Grants Fortified (+1 AC) + immediate +2 HP heal on build.", venom:"Standard" },
-  { name:"Black & Yellow Garden Spider",latin:"Argiope aurantia",        rarity:"common",    hp:5, ac:10, atk:2, agi:2, dsp:3, vnm:0, terrain:["Woodland"],           kw:["Architect"],           ability:"Stabilimentum (CD2): Target enemy receives Dazzled (−4 to D20) for 2 turns.", venom:"Standard" },
-  { name:"American Yellow Sac Spider", latin:"Cheiracanthium inclusum",  rarity:"common",    hp:3, ac:9,  atk:3, agi:3, dsp:3, vnm:1, terrain:["Domestic"],           kw:[],                      ability:"Cytotoxic passive: +VNM bonus on each hit. Target permanently loses −1 max HP (stacks ×2).", venom:"Cytotoxic" },
-  { name:"Common House Spider",        latin:"Parasteatoda tepidariorum",rarity:"common",    hp:4, ac:9,  atk:2, agi:2, dsp:3, vnm:0, terrain:["Domestic"],           kw:["Architect"],           ability:"Cobweb (Build): Grants Fortified (+1 AC to all friendlies in lane) for 3 turns.", venom:"Standard" },
-  { name:"Bold Jumping Spider",        latin:"Phidippus audax",          rarity:"common",    hp:4, ac:10, atk:3, agi:3, dsp:3, vnm:0, terrain:["Woodland","Domestic"],kw:["FirstStrike"],         ability:"Dragline (CD2): Attack target 2 spaces away. On hit: move adjacent. On miss: return.", venom:"Standard", img:"assets/cards/bold-jumping-spider.webp" },
-  { name:"Golden Silk Orbweaver", latin:"Trichonephila clavipes", rarity:"legendary", hp:8, atk:4, agi:1, dsp:3, vnm:1, terrain:["Woodland", "Brush"], kw:["Architect"], ability:"Golden Snare · Golden Lure", venom:"Standard" },
-  { name:"Red-Legged Purseweb Spider", latin:"Sphodros rufipes", rarity:"rare", hp:6, atk:4, agi:1, dsp:2, vnm:1, terrain:["Woodland", "Leaf Litter"], kw:["Architect"], ability:"Purse Tube · Through the Silk", venom:"Standard" },
-  { name:"Regal Jumper", latin:"Phidippus regius", rarity:"rare", hp:6, atk:3, agi:3, dsp:3, vnm:1, terrain:["Brush"], kw:["Keen Sight", "Diurnal"], ability:"Dragline · Big Game", venom:"Standard" },
-  { name:"Six-Spotted Fishing Spider", latin:"Dolomedes triton", rarity:"uncommon", hp:4, atk:3, agi:3, dsp:1, vnm:1, terrain:["Water"], kw:["Aquatic"], ability:"Aquatic Lunge · Surface Tension", venom:"Standard" },
-  { name:"Spinybacked Orbweaver", latin:"Gasteracantha cancriformis", rarity:"uncommon", hp:5, atk:2, agi:1, dsp:4, vnm:1, terrain:["Woodland", "Brush"], kw:["Architect"], ability:"Spined Shell", venom:"Standard" },
-  { name:"Purring Wolf Spider", latin:"Gladicosa gulosa", rarity:"uncommon", hp:4, atk:3, agi:2, dsp:2, vnm:1, terrain:["Leaf Litter", "Woodland"], kw:["Vigilant"], ability:"Purr", venom:"Standard" },
-  { name:"Green Lynx Spider", latin:"Peucetia viridans", rarity:"uncommon", hp:3, atk:3, agi:3, dsp:3, vnm:1, terrain:["Brush"], kw:["Diurnal"], ability:"Brood Guard · Venom Spray", venom:"Standard" },
-  { name:"Huntsman Spider", latin:"Heteropoda venatoria", rarity:"uncommon", hp:5, atk:3, agi:3, dsp:1, vnm:2, terrain:["Domestic", "Woodland"], kw:["Nocturnal"], ability:"Roach Rush · Sideways Dash", venom:"Standard" },
-  { name:"Woodlouse Hunter", latin:"Dysdera crocata", rarity:"uncommon", hp:4, atk:3, agi:2, dsp:3, vnm:1, terrain:["Leaf Litter", "Domestic"], kw:["Nocturnal"], ability:"Can-Opener", venom:"Standard" },
-  { name:"Social Cobweb Spider", latin:"Anelosimus studiosus", rarity:"uncommon", hp:4, atk:2, agi:1, dsp:1, vnm:1, terrain:["Woodland", "Brush"], kw:["Architect"], ability:"Colony Strike", venom:"Standard" },
-  { name:"Zebra Jumper", latin:"Salticus scenicus", rarity:"common", hp:4, atk:2, agi:3, dsp:2, vnm:1, terrain:["Domestic", "Rocky Ground"], kw:["Keen Sight", "Diurnal"], ability:"", venom:"Standard" },
-  { name:"False Widow", latin:"Steatoda grossa", rarity:"common", hp:4, atk:2, agi:1, dsp:3, vnm:1, terrain:["Domestic"], kw:["Architect", "Nocturnal"], ability:"Widow Hunter", venom:"Standard" },
-  { name:"Long-Bodied Cellar Spider", latin:"Pholcus phalangioides", rarity:"common", hp:4, atk:2, agi:1, dsp:1, vnm:1, terrain:["Domestic"], kw:["Architect", "Whirl"], ability:"Long Reach · Autotomy", venom:"Standard" },
-  { name:"Silver Long-Jawed Orbweaver", latin:"Tetragnatha laboriosa", rarity:"common", hp:4, atk:2, agi:2, dsp:1, vnm:1, terrain:["Brush"], kw:["Architect"], ability:"Stick Pose", venom:"Standard" },
-  { name:"Eastern Parson Spider", latin:"Herpyllus ecclesiasticus", rarity:"common", hp:4, atk:2, agi:3, dsp:2, vnm:1, terrain:["Domestic", "Leaf Litter"], kw:[], ability:"Night Runner", venom:"Standard" },
-  { name:"Filmy Dome Spider", latin:"Neriene radiata", rarity:"common", hp:4, atk:2, agi:1, dsp:1, vnm:1, terrain:["Woodland", "Brush"], kw:["Architect"], ability:"Dome Shield", venom:"Standard" },
-  { name:"Goldenrod Crab Spider", latin:"Misumena vatia", rarity:"common", hp:4, atk:3, agi:1, dsp:2, vnm:1, terrain:["Brush"], kw:["Camouflage", "Diurnal"], ability:"Color Shift", venom:"Standard" },
-  { name:"Trashline Orbweaver", latin:"Cyclosa turbinata", rarity:"common", hp:4, atk:2, agi:1, dsp:1, vnm:1, terrain:["Woodland", "Brush"], kw:["Architect"], ability:"Trash Decoy", venom:"Standard" },
+  { name:"Texas Brown Tarantula",      latin:"Aphonopelma hentzi",      rarity:"rare",      hp:8, ac:13, atk:3, agi:1, dsp:4, vnm:0, terrain:["Woodland"],           kw:[],                      ability:"Urticating Hairs (Reactive): When attacked, inflict Hairs Mark (−2 ATK) on attacker for 2 turns.", venom:"Standard", img:"assets/card-img/texas-brown-tarantula.webp" },
+  { name:"Carolina Wolf Spider",       latin:"Hogna carolinensis",       rarity:"rare",      hp:8, ac:13, atk:4, agi:2, dsp:3, vnm:0, terrain:["Woodland"],           kw:["Vigilant","Relentless"], ability:"Pursuit (CD3): Move 2 spaces toward enemy. If adjacent: free attack.", venom:"Standard", img:"assets/card-img/carolina-wolf-spider.webp" },
+  { name:"Western Black Widow",        latin:"Latrodectus hesperus",     rarity:"rare",      hp:5, ac:9,  atk:2, agi:2, dsp:2, vnm:0, terrain:["Domestic"],           kw:[],                      ability:"Venomous Bite (CD3): 2 damage + 1/turn DoT for 3 turns. Total: 5 damage.", venom:"Neurotoxic", img:"assets/card-img/western-black-widow.webp" },
+  { name:"Brown Recluse",              latin:"Loxosceles reclusa",       rarity:"rare",      hp:4, ac:8,  atk:3, agi:2, dsp:2, vnm:0, terrain:["Domestic"],           kw:[],                      ability:"Necrotic Strike (CD3): 4 True Damage — ignores AC. Persists after death.", venom:"Necrotic", img:"assets/card-img/brown-recluse.webp" },
+  { name:"California Trapdoor Spider", latin:"Bothriocyrtum californicum",rarity:"uncommon",  hp:6, ac:11, atk:3, agi:1, dsp:4, vnm:0, terrain:["Woodland"],           kw:["Architect"],           ability:"Ambush Strike: When Hidden + adjacent enemy, deal 2× ATK (6 total).", venom:"Standard", img:"assets/card-img/california-trapdoor-spider.webp" },
+  { name:"Marbled Orb Weaver",         latin:"Araneus marmoreus",        rarity:"uncommon",  hp:5, ac:10, atk:3, agi:1, dsp:4, vnm:0, terrain:["Woodland"],           kw:["Architect","Camouflage"], ability:"Camouflage Trap (CD2, Reactive): +4 AC when targeted — Defense Zone only.", venom:"Standard", img:"assets/card-img/marbled-orb-weaver.webp" },
+  { name:"American Green Crab Spider", latin:"Misumessus oblongus",      rarity:"uncommon",  hp:5, ac:9,  atk:3, agi:1, dsp:3, vnm:0, terrain:["Woodland"],           kw:["Camouflage"],          ability:"Surprise Attack: When Hidden, next attack deals +2 ATK damage (5 total).", venom:"Standard", img:"assets/card-img/american-green-crab-spider.webp" },
+  { name:"Dark Fishing Spider",        latin:"Dolomedes tenebrosus",     rarity:"uncommon",  hp:5, ac:10, atk:3, agi:2, dsp:3, vnm:0, terrain:["Water"],              kw:["Aquatic"],             ability:"Dive (CD3): Gain Hidden status until next attack or incoming damage.", venom:"Standard", img:"assets/card-img/dark-fishing-spider.webp" },
+  { name:"Pennsylvania Grass Spider",  latin:"Agelenopsis pennsylvanica", rarity:"common",    hp:4, ac:9,  atk:2, agi:2, dsp:3, vnm:0, terrain:["Woodland"],           kw:["Architect"],           ability:"Funnel Web: Grants Fortified (+1 AC) + immediate +2 HP heal on build.", venom:"Standard", img:"assets/card-img/pennsylvania-grass-spider.webp" },
+  { name:"Black & Yellow Garden Spider",latin:"Argiope aurantia",        rarity:"common",    hp:5, ac:10, atk:2, agi:2, dsp:3, vnm:0, terrain:["Woodland"],           kw:["Architect"],           ability:"Stabilimentum (CD2): Target enemy receives Dazzled (−4 to D20) for 2 turns.", venom:"Standard", img:"assets/card-img/black-and-yellow-garden-spider.webp" },
+  { name:"American Yellow Sac Spider", latin:"Cheiracanthium inclusum",  rarity:"common",    hp:3, ac:9,  atk:3, agi:3, dsp:3, vnm:1, terrain:["Domestic"],           kw:[],                      ability:"Cytotoxic passive: +VNM bonus on each hit. Target permanently loses −1 max HP (stacks ×2).", venom:"Cytotoxic", img:"assets/card-img/american-yellow-sac-spider.webp" },
+  { name:"Common House Spider",        latin:"Parasteatoda tepidariorum",rarity:"common",    hp:4, ac:9,  atk:2, agi:2, dsp:3, vnm:0, terrain:["Domestic"],           kw:["Architect"],           ability:"Cobweb (Build): Grants Fortified (+1 AC to all friendlies in lane) for 3 turns.", venom:"Standard", img:"assets/card-img/common-house-spider.webp" },
+  { name:"Bold Jumping Spider",        latin:"Phidippus audax",          rarity:"common",    hp:4, ac:10, atk:3, agi:3, dsp:3, vnm:0, terrain:["Woodland","Domestic"],kw:["FirstStrike"],         ability:"Dragline (CD2): Attack target 2 spaces away. On hit: move adjacent. On miss: return.", venom:"Standard", img:"assets/card-img/bold-jumping-spider.webp" },
+  { name:"Golden Silk Orbweaver", latin:"Trichonephila clavipes", rarity:"legendary", hp:8, atk:4, agi:1, dsp:3, vnm:1, terrain:["Woodland", "Brush"], kw:["Architect"], ability:"Golden Snare · Golden Lure", venom:"Standard", img:"assets/card-img/golden-silk-orbweaver.webp" },
+  { name:"Red-Legged Purseweb Spider", latin:"Sphodros rufipes", rarity:"rare", hp:6, atk:4, agi:1, dsp:2, vnm:1, terrain:["Woodland", "Leaf Litter"], kw:["Architect"], ability:"Purse Tube · Through the Silk", venom:"Standard", img:"assets/card-img/red-legged-purseweb-spider.webp" },
+  { name:"Regal Jumper", latin:"Phidippus regius", rarity:"rare", hp:6, atk:3, agi:3, dsp:3, vnm:1, terrain:["Brush"], kw:["Keen Sight", "Diurnal"], ability:"Dragline · Big Game", venom:"Standard", img:"assets/card-img/regal-jumper.webp" },
+  { name:"Six-Spotted Fishing Spider", latin:"Dolomedes triton", rarity:"uncommon", hp:4, atk:3, agi:3, dsp:1, vnm:1, terrain:["Water"], kw:["Aquatic"], ability:"Aquatic Lunge · Surface Tension", venom:"Standard", img:"assets/card-img/six-spotted-fishing-spider.webp" },
+  { name:"Spinybacked Orbweaver", latin:"Gasteracantha cancriformis", rarity:"uncommon", hp:5, atk:2, agi:1, dsp:4, vnm:1, terrain:["Woodland", "Brush"], kw:["Architect"], ability:"Spined Shell", venom:"Standard", img:"assets/card-img/spinybacked-orbweaver.webp" },
+  { name:"Purring Wolf Spider", latin:"Gladicosa gulosa", rarity:"uncommon", hp:4, atk:3, agi:2, dsp:2, vnm:1, terrain:["Leaf Litter", "Woodland"], kw:["Vigilant"], ability:"Purr", venom:"Standard", img:"assets/card-img/purring-wolf-spider.webp" },
+  { name:"Green Lynx Spider", latin:"Peucetia viridans", rarity:"uncommon", hp:3, atk:3, agi:3, dsp:3, vnm:1, terrain:["Brush"], kw:["Diurnal"], ability:"Brood Guard · Venom Spray", venom:"Standard", img:"assets/card-img/green-lynx-spider.webp" },
+  { name:"Huntsman Spider", latin:"Heteropoda venatoria", rarity:"uncommon", hp:5, atk:3, agi:3, dsp:1, vnm:2, terrain:["Domestic", "Woodland"], kw:["Nocturnal"], ability:"Roach Rush · Sideways Dash", venom:"Standard", img:"assets/card-img/huntsman-spider.webp" },
+  { name:"Woodlouse Hunter", latin:"Dysdera crocata", rarity:"uncommon", hp:4, atk:3, agi:2, dsp:3, vnm:1, terrain:["Leaf Litter", "Domestic"], kw:["Nocturnal"], ability:"Can-Opener", venom:"Standard", img:"assets/card-img/woodlouse-hunter.webp" },
+  { name:"Social Cobweb Spider", latin:"Anelosimus studiosus", rarity:"uncommon", hp:4, atk:2, agi:1, dsp:1, vnm:1, terrain:["Woodland", "Brush"], kw:["Architect"], ability:"Colony Strike", venom:"Standard", img:"assets/card-img/social-cobweb-spider.webp" },
+  { name:"Zebra Jumper", latin:"Salticus scenicus", rarity:"common", hp:4, atk:2, agi:3, dsp:2, vnm:1, terrain:["Domestic", "Rocky Ground"], kw:["Keen Sight", "Diurnal"], ability:"", venom:"Standard", img:"assets/card-img/zebra-jumper.webp" },
+  { name:"False Widow", latin:"Steatoda grossa", rarity:"common", hp:4, atk:2, agi:1, dsp:3, vnm:1, terrain:["Domestic"], kw:["Architect", "Nocturnal"], ability:"Widow Hunter", venom:"Standard", img:"assets/card-img/false-widow.webp" },
+  { name:"Long-Bodied Cellar Spider", latin:"Pholcus phalangioides", rarity:"common", hp:4, atk:2, agi:1, dsp:1, vnm:1, terrain:["Domestic"], kw:["Architect", "Whirl"], ability:"Long Reach · Autotomy", venom:"Standard", img:"assets/card-img/long-bodied-cellar-spider.webp" },
+  { name:"Silver Long-Jawed Orbweaver", latin:"Tetragnatha laboriosa", rarity:"common", hp:4, atk:2, agi:2, dsp:1, vnm:1, terrain:["Brush"], kw:["Architect"], ability:"Stick Pose", venom:"Standard", img:"assets/card-img/silver-long-jawed-orbweaver.webp" },
+  { name:"Eastern Parson Spider", latin:"Herpyllus ecclesiasticus", rarity:"common", hp:4, atk:2, agi:3, dsp:2, vnm:1, terrain:["Domestic", "Leaf Litter"], kw:[], ability:"Night Runner", venom:"Standard", img:"assets/card-img/eastern-parson-spider.webp" },
+  { name:"Filmy Dome Spider", latin:"Neriene radiata", rarity:"common", hp:4, atk:2, agi:1, dsp:1, vnm:1, terrain:["Woodland", "Brush"], kw:["Architect"], ability:"Dome Shield", venom:"Standard", img:"assets/card-img/filmy-dome-spider.webp" },
+  { name:"Goldenrod Crab Spider", latin:"Misumena vatia", rarity:"common", hp:4, atk:3, agi:1, dsp:2, vnm:1, terrain:["Brush"], kw:["Camouflage", "Diurnal"], ability:"Color Shift", venom:"Standard", img:"assets/card-img/goldenrod-crab-spider.webp" },
+  { name:"Trashline Orbweaver", latin:"Cyclosa turbinata", rarity:"common", hp:4, atk:2, agi:1, dsp:1, vnm:1, terrain:["Woodland", "Brush"], kw:["Architect"], ability:"Trash Decoy", venom:"Standard", img:"assets/card-img/trashline-orbweaver.webp" },
 ];
 
 const TERRAIN_C = { Woodland:"#4a6a2a", Domestic:"#5a4a6a", Water:"#2a5a8a", Brush:"#6b5a1e", "Rocky Ground":"#5c5650", "Leaf Litter":"#7a4526" };
@@ -893,9 +895,12 @@ function cardHTML(s) {
   const stats = [['HP',s.hp],['AC',s.ac],['ATK',s.atk],['AGI',s.agi],['DSP',s.dsp],['VNM',s.vnm]].filter(([,v]) => v !== undefined);
   const tintMap = { Woodland:'rgba(74,106,42,.07)', Domestic:'rgba(90,74,106,.06)', Water:'rgba(42,90,138,.07)', Brush:'rgba(107,90,30,.07)', 'Rocky Ground':'rgba(92,86,80,.07)', 'Leaf Litter':'rgba(122,69,38,.07)' };
 
-  const artContent = s.img
-    ? `<img src="${s.img}" loading="lazy" style="width:100%;height:100%;object-fit:cover;display:block;opacity:.9;" alt="${s.name}">`
-    : `<div class="card-hatch"></div><div class="card-art-label">[ ${s.latin} ]</div>`;
+  if (s.img) {
+    return `<div class="s-card s-card-img reveal" data-rarity="${s.rarity}" style="transition-delay:${Math.random()*.15}s;">
+    <img src="${s.img}" loading="lazy" alt="${s.name} card" style="width:100%;height:100%;object-fit:contain;display:block;">
+  </div>`;
+  }
+  const artContent = `<div class="card-hatch"></div><div class="card-art-label">[ ${s.latin} ]</div>`;
 
   return `<div class="s-card reveal" data-rarity="${s.rarity}" style="transition-delay:${Math.random()*.15}s;">
     <div class="card-art" style="background:${s.img ? 'var(--cbg)' : `linear-gradient(145deg,${tintMap[s.terrain[0]]||'transparent'} 40%,var(--bg3))`};">
